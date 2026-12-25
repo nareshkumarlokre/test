@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repo Test Page</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      border: 1px solid currentColor;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+    }
+    p {
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>GitHub Repository Test</h1>
+    <p>If you can see this page, your HTML file is wired up correctly.</p>
+    <button id="ping-btn" type="button">Run Local Check</button>
+    <div id="status" class="status" aria-live="polite">Status: Waiting for click</div>
+  </main>
+
+  <script>
+    const btn = document.getElementById("ping-btn");
+    const statusEl = document.getElementById("status");
+    let clicks = 0;
+
+    btn.addEventListener("click", () => {
+      clicks += 1;
+      const now = new Date().toISOString();
+      statusEl.textContent = `Status: OK (${clicks} check${clicks === 1 ? "" : "s"} at ${now})`;
+    });
+  </script>
+</body>
+</html>
